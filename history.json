@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "3fb021ef0de550ae35a705970058ac6fb224316f",
+    "generatedFrom": "5be9264fc8882dd90aea12149b9102a5ca24e8cb",
     "previews": {
         "androidApp/ScreenshotTest.SessionDetailsPreview": {
             "path": "renders/androidApp/SessionDetailsPreview-80cd2284.png",
@@ -1722,6 +1722,13 @@
             "path": "renders/livery:android/LiveryDroidconPreview_droidcon-dea0f94d.png",
             "versions": [
                 {
+                    "blob": "8d095d0b5146ecfeea9445e71bf92077561663f4",
+                    "commit": "5be9264fc8882dd90aea12149b9102a5ca24e8cb",
+                    "date": "2026-11-29T18:42:21Z",
+                    "sourceSha": "4491acd8",
+                    "commits": 1
+                },
+                {
                     "blob": "8fd1d6de0887441f846a80a771e3b9607b726654",
                     "commit": "3fb021ef0de550ae35a705970058ac6fb224316f",
                     "date": "2026-11-22T12:57:04Z",
@@ -1729,13 +1736,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
         "livery:android/dev.johnoreilly.confetti.ui.livery.LiveryPreviewsKt.LiveryKotlinConfPreview_KotlinConf": {
             "path": "renders/livery:android/LiveryKotlinConfPreview_KotlinConf-fa3081e5.png",
             "versions": [
+                {
+                    "blob": "f68cef9b646f2a36684faf4a7fd98542f11bc59d",
+                    "commit": "5be9264fc8882dd90aea12149b9102a5ca24e8cb",
+                    "date": "2026-11-29T18:42:21Z",
+                    "sourceSha": "4491acd8",
+                    "commits": 1
+                },
                 {
                     "blob": "f40252da99af423211e641d67204f1ed1d305274",
                     "commit": "3fb021ef0de550ae35a705970058ac6fb224316f",
@@ -1744,7 +1758,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 1,
+            "observations": 2,
             "unstable": false,
             "flapCount": 0
         },
