@@ -5,6 +5,7 @@ import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.ClearCredentialException
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
@@ -25,6 +26,8 @@ class SignInProcess(
      *
      * This function attempts to sign in the user using Sign in With Google.
      * It first checks if `useSignInWithGoogle` is enabled and builds the appropriate credential option.
+     * When using [GetGoogleIdOption], it tries previously authorized accounts first and falls back to
+     * all Google accounts on the device if none are authorized yet.
      * Then, it sends a request to the Credential Manager to obtain a credential.
      * If successful, it extracts the ID token from the credential and passes it to [Authentication].
      * In case of errors, it handles exceptions and logs them.
@@ -35,7 +38,7 @@ class SignInProcess(
      * @return true when the user ended up signed in to Firebase.
      */
     suspend fun signIn(activityContext: Context): Boolean {
-        val googleAuthOption = if (useSignInWithGoogle) {
+        val primaryOption = if (useSignInWithGoogle) {
             GetSignInWithGoogleOption.Builder(webClientId)
                 .build()
         } else {
@@ -45,44 +48,65 @@ class SignInProcess(
                 .build()
         }
 
-        val request: GetCredentialRequest = GetCredentialRequest.Builder()
-            .addCredentialOption(googleAuthOption)
-            .build()
-
-        try {
-            val result = credentialManager.getCredential(
-                context = activityContext,
-                request = request
-            )
-
-            val credential = result.credential
-
-            when {
-                credential is GoogleIdTokenCredential -> {
-                    return authentication.signIn(credential.idToken) == SignInSuccess
-                }
-
-                credential is CustomCredential -> {
-                    val googleIdTokenCredential = GoogleIdTokenCredential
-                        .createFrom(credential.data)
-                    return authentication.signIn(googleIdTokenCredential.idToken) == SignInSuccess
-                }
-
-                else -> {
-                    println("Unknown auth $credential")
-                }
-            }
+        val result = try {
+            requestCredential(activityContext, primaryOption)
         } catch (e: NoCredentialException) {
-            println("NoCredentialException")
-            // TODO show some failure
+            if (!useSignInWithGoogle) {
+                val fallbackOption = GetGoogleIdOption.Builder()
+                    .setFilterByAuthorizedAccounts(false)
+                    .setServerClientId(webClientId)
+                    .build()
+                try {
+                    requestCredential(activityContext, fallbackOption)
+                } catch (fallbackException: NoCredentialException) {
+                    println("NoCredentialException")
+                    return false
+                } catch (fallbackException: GetCredentialCancellationException) {
+                    return false
+                } catch (fallbackException: GetCredentialException) {
+                    println("Auth failed $fallbackException")
+                    return false
+                }
+            } else {
+                println("NoCredentialException")
+                return false
+            }
         } catch (e: GetCredentialCancellationException) {
-            // ignored
+            return false
         } catch (e: GetCredentialException) {
             println("Auth failed $e")
-            // TODO show some failure
+            return false
         }
-        return false
+
+        val credential = result.credential
+
+        return when {
+            credential is GoogleIdTokenCredential -> {
+                authentication.signIn(credential.idToken) == SignInSuccess
+            }
+
+            credential is CustomCredential -> {
+                val googleIdTokenCredential = GoogleIdTokenCredential
+                    .createFrom(credential.data)
+                authentication.signIn(googleIdTokenCredential.idToken) == SignInSuccess
+            }
+
+            else -> {
+                println("Unknown auth $credential")
+                false
+            }
+        }
     }
+
+    private suspend fun requestCredential(
+        activityContext: Context,
+        option: androidx.credentials.CredentialOption,
+    ) = credentialManager.getCredential(
+        context = activityContext,
+        request = GetCredentialRequest.Builder()
+            .addCredentialOption(option)
+            .build(),
+    )
 
     /**
      * Signs the user out of the application.
@@ -92,7 +116,11 @@ class SignInProcess(
      * 2. Signs the user out via [Authentication].
      */
     suspend fun signOut() {
-        credentialManager.clearCredentialState(ClearCredentialStateRequest())
+        try {
+            credentialManager.clearCredentialState(ClearCredentialStateRequest())
+        } catch (e: ClearCredentialException) {
+            println("ClearCredentialException $e")
+        }
 
         authentication.signOut()
     }
