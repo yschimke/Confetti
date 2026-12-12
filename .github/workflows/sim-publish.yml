@@ -74,6 +74,6 @@ jobs:
       build: ./gradlew :androidApp:${{ matrix.task }} :wearApp:${{ matrix.task }} --stacktrace
       phone-apk: androidApp/build/outputs/apk/${{ matrix.buildType }}/androidApp-${{ matrix.buildType }}.apk
       watch-apk: wearApp/build/outputs/apk/${{ matrix.buildType }}/wearApp-${{ matrix.buildType }}.apk
-      sdk-packages: platform-tools platforms;android-37 build-tools;37.0.0
+      sdk-packages: platform-tools platforms;android-37.0 build-tools;37.0.0
       lfs: true
       timeout-minutes: 45
