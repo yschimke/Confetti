@@ -1,11 +1,22 @@
 # Accessibility Report
 
-_Auto-generated from `compose-preview/a11y/pr`. 122 preview(s) across 4 module(s) · 12 error(s) · 3 warning(s) · 8 info._
+_Auto-generated from `compose-preview/a11y/pr`. 120 preview(s) across 4 module(s) · 12 error(s) · 3 warning(s) · 8 info._
 
 Browse inline; image URLs are pinned to the commit SHA on the baseline branch so links keep resolving after merge.
 
-> [!WARNING]
-> ATF data unavailable for this run — the daemon did not return accessibility findings. The renders below are **not** accessibility-checked.
+## android
+
+### `LiveryDroidconPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/android/LiveryDroidconPreview_droidcon-dea0f94d.a11y.png" width="400" />
+
+_No findings._
+
+### `LiveryKotlinConfPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/android/LiveryKotlinConfPreview_KotlinConf-fa3081e5.a11y.png" width="400" />
+
+_No findings._
 
 ## androidApp
 
@@ -127,7 +138,7 @@ _No findings._
 
 ### `SessionDetailsPreview`
 
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/androidApp/SessionDetailsPreview-80cd2284.png" width="400" />
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/androidApp/SessionDetailsPreview-80cd2284.a11y.png" width="400" />
 
 _No findings._
 
@@ -211,20 +222,6 @@ _No findings._
 
 _No findings._
 
-## livery
-
-### `LiveryDroidconPreview`
-
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/livery/LiveryDroidconPreview_droidcon-dea0f94d.png" width="400" />
-
-_No findings._
-
-### `LiveryKotlinConfPreview`
-
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/livery/LiveryKotlinConfPreview_KotlinConf-fa3081e5.png" width="400" />
-
-_No findings._
-
 ## shared
 
 ### `AccountIconSignedInPreview`
@@ -272,6 +269,12 @@ _No findings._
 ### `ConferenceCardPreview`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/shared/ConferenceCardPreview_Conference_card-d8b49bf2.a11y.png" width="400" />
+
+_No findings._
+
+### `ConferenceListViewErrorPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/shared/ConferenceListViewErrorPreview_Error-8b9bd3b7.a11y.png" width="400" />
 
 _No findings._
 
@@ -686,12 +689,6 @@ _No findings._
 
 _No findings._
 
-### `SessionDetailViewPreview` · `wearos_large_round`
-
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SessionDetailViewPreview_Devices_Large_Round-2d541005.a11y.png" width="400" />
-
-_No findings._
-
 ### `SessionDetailsScreen` · `wearos_large_round`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SessionDetailsScreen_Devices_Large_Round-7542603b.a11y.png" width="400" />
@@ -716,12 +713,6 @@ _No findings._
 
 _No findings._
 
-### `SettingsListViewLongPreview` · `wearos_large_round`
-
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/dev.johnoreilly.confetti.wear.settings.SettingsListViewKt.SettingsListViewLongPreview_Devices - Large Round.a11y.png" width="400" />
-
-_No findings._
-
 ### `SettingsListViewPreview` · `wearos_large_round`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SettingsListViewPreview_Devices_Large_Round-a69b53b2.a11y.png" width="400" />
@@ -739,12 +730,6 @@ _No findings._
 ### `SpeakerDetailsScreen` · `wearos_large_round`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SpeakerDetailsScreen_Devices_Large_Round-4115a437.a11y.png" width="400" />
-
-_No findings._
-
-### `SpeakerDetailsViewPreview` · `wearos_large_round`
-
-<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/dev.johnoreilly.confetti.wear.speakerdetails.SpeakerDetailsViewKt.SpeakerDetailsViewPreview_Devices - Large Round.a11y.png" width="400" />
 
 _No findings._
 

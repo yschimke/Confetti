@@ -262,7 +262,7 @@
       "variant": ""
     },
     {
-      "annotatedBasename": "",
+      "annotatedBasename": "SessionDetailsPreview-80cd2284.a11y.png",
       "cleanBasename": "SessionDetailsPreview-80cd2284.png",
       "findings": [],
       "functionName": "SessionDetailsPreview",
@@ -424,24 +424,24 @@
       "variant": ""
     },
     {
-      "annotatedBasename": "",
+      "annotatedBasename": "LiveryDroidconPreview_droidcon-dea0f94d.a11y.png",
       "cleanBasename": "LiveryDroidconPreview_droidcon-dea0f94d.png",
       "findings": [],
       "functionName": "LiveryDroidconPreview",
-      "module": "livery",
+      "module": "android",
       "previewId": "dev.johnoreilly.confetti.ui.livery.LiveryPreviewsKt.LiveryDroidconPreview_droidcon",
-      "rendersDir": "livery",
+      "rendersDir": "android",
       "sourceFile": "src/main/kotlin/dev/johnoreilly/confetti/ui/livery/LiveryPreviews.kt",
       "variant": ""
     },
     {
-      "annotatedBasename": "",
+      "annotatedBasename": "LiveryKotlinConfPreview_KotlinConf-fa3081e5.a11y.png",
       "cleanBasename": "LiveryKotlinConfPreview_KotlinConf-fa3081e5.png",
       "findings": [],
       "functionName": "LiveryKotlinConfPreview",
-      "module": "livery",
+      "module": "android",
       "previewId": "dev.johnoreilly.confetti.ui.livery.LiveryPreviewsKt.LiveryKotlinConfPreview_KotlinConf",
-      "rendersDir": "livery",
+      "rendersDir": "android",
       "sourceFile": "src/main/kotlin/dev/johnoreilly/confetti/ui/livery/LiveryPreviews.kt",
       "variant": ""
     },
@@ -529,6 +529,17 @@
       "functionName": "ConferenceCardPreview",
       "module": "shared",
       "previewId": "dev.johnoreilly.confetti.ui.ConferenceListViewKt.ConferenceCardPreview_Conference card",
+      "rendersDir": "shared",
+      "sourceFile": "src/commonMain/kotlin/dev/johnoreilly/confetti/ui/ConferenceListView.kt",
+      "variant": ""
+    },
+    {
+      "annotatedBasename": "ConferenceListViewErrorPreview_Error-8b9bd3b7.a11y.png",
+      "cleanBasename": "ConferenceListViewErrorPreview_Error-8b9bd3b7.png",
+      "findings": [],
+      "functionName": "ConferenceListViewErrorPreview",
+      "module": "shared",
+      "previewId": "dev.johnoreilly.confetti.ui.ConferenceListViewKt.ConferenceListViewErrorPreview_Error",
       "rendersDir": "shared",
       "sourceFile": "src/commonMain/kotlin/dev/johnoreilly/confetti/ui/ConferenceListView.kt",
       "variant": ""
@@ -1328,17 +1339,6 @@
       "variant": ""
     },
     {
-      "annotatedBasename": "SessionDetailViewPreview_Devices_Large_Round-2d541005.a11y.png",
-      "cleanBasename": "SessionDetailViewPreview_Devices_Large_Round-2d541005.png",
-      "findings": [],
-      "functionName": "SessionDetailViewPreview",
-      "module": "wearApp",
-      "previewId": "dev.johnoreilly.confetti.wear.sessiondetails.SessionDetailsViewKt.SessionDetailViewPreview_Devices - Large Round",
-      "rendersDir": "wearApp",
-      "sourceFile": "src/main/java/dev/johnoreilly/confetti/wear/sessiondetails/SessionDetailsView.kt",
-      "variant": "wearos_large_round"
-    },
-    {
       "annotatedBasename": "SessionDetailsScreen_Devices_Large_Round-7542603b.a11y.png",
       "cleanBasename": "SessionDetailsScreen_Devices_Large_Round-7542603b.png",
       "findings": [],
@@ -1383,17 +1383,6 @@
       "variant": ""
     },
     {
-      "annotatedBasename": "dev.johnoreilly.confetti.wear.settings.SettingsListViewKt.SettingsListViewLongPreview_Devices - Large Round.a11y.png",
-      "cleanBasename": "",
-      "findings": [],
-      "functionName": "SettingsListViewLongPreview",
-      "module": "wearApp",
-      "previewId": "dev.johnoreilly.confetti.wear.settings.SettingsListViewKt.SettingsListViewLongPreview_Devices - Large Round",
-      "rendersDir": "wearApp",
-      "sourceFile": "src/main/java/dev/johnoreilly/confetti/wear/settings/SettingsListView.kt",
-      "variant": "wearos_large_round"
-    },
-    {
       "annotatedBasename": "SettingsListViewPreview_Devices_Large_Round-a69b53b2.a11y.png",
       "cleanBasename": "SettingsListViewPreview_Devices_Large_Round-a69b53b2.png",
       "findings": [],
@@ -1432,17 +1421,6 @@
       "previewId": "dev.johnoreilly.confetti.wear.SpeakerDetailsScreenTestKt.SpeakerDetailsScreen_Devices - Large Round",
       "rendersDir": "wearApp",
       "sourceFile": "src/screenshotTest/java/dev/johnoreilly/confetti/wear/SpeakerDetailsScreenTest.kt",
-      "variant": "wearos_large_round"
-    },
-    {
-      "annotatedBasename": "dev.johnoreilly.confetti.wear.speakerdetails.SpeakerDetailsViewKt.SpeakerDetailsViewPreview_Devices - Large Round.a11y.png",
-      "cleanBasename": "",
-      "findings": [],
-      "functionName": "SpeakerDetailsViewPreview",
-      "module": "wearApp",
-      "previewId": "dev.johnoreilly.confetti.wear.speakerdetails.SpeakerDetailsViewKt.SpeakerDetailsViewPreview_Devices - Large Round",
-      "rendersDir": "wearApp",
-      "sourceFile": "src/main/java/dev/johnoreilly/confetti/wear/speakerdetails/SpeakerDetailsView.kt",
       "variant": "wearos_large_round"
     },
     {
@@ -1519,6 +1497,5 @@
       "sourceFile": "src/main/java/dev/johnoreilly/confetti/wear/ui/ComponentCatalog.kt",
       "variant": ""
     }
-  ],
-  "status": "atf-unavailable"
+  ]
 }
