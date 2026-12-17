@@ -1,6 +1,6 @@
 # Accessibility Report
 
-_Auto-generated from `compose-preview/a11y/pr`. 120 preview(s) across 4 module(s) · 12 error(s) · 3 warning(s) · 8 info._
+_Auto-generated from `compose-preview/a11y/pr`. 127 preview(s) across 4 module(s) · 18 error(s) · 3 warning(s) · 8 info._
 
 Browse inline; image URLs are pinned to the commit SHA on the baseline branch so links keep resolving after merge.
 
@@ -587,6 +587,14 @@ _No findings._
 
 _No findings._
 
+### `CountdownPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/CountdownPreview-e9fb0a11.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
 ### `DayChipPreview`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/DayChipPreview-bed63cff.a11y.png" width="400" />
@@ -651,6 +659,30 @@ _No findings._
 |--:|---|---|---|---|
 | 1 | INFO | DuplicateSpeakableTextCheck | android.widget.TextView | This non-clickable item's speakable text: "onSurfaceVariant / surface" is identical to that of 1 other item(s). |
 
+### `NowNextLargePreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/NowNextLargePreview-9ac5145a.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
+### `NowNextNoConferencePreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/NowNextNoConferencePreview-9c556a5a.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
+### `NowNextSmallPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/NowNextSmallPreview-9af68aee.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
 ### `PlaceholderButtonPreview`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/PlaceholderButtonPreview-6b648e89.a11y.png" width="400" />
@@ -713,6 +745,12 @@ _No findings._
 
 _No findings._
 
+### `SettingsListViewManagedByPhonePreview` · `wearos_large_round`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SettingsListViewManagedByPhonePreview_Devices_Large_Round-cb95ad5c.a11y.png" width="400" />
+
+_No findings._
+
 ### `SettingsListViewPreview` · `wearos_large_round`
 
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/SettingsListViewPreview_Devices_Large_Round-a69b53b2.a11y.png" width="400" />
@@ -770,3 +808,19 @@ _No findings._
 <img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/TypographySpecimenPreview-68b374ee.a11y.png" width="400" />
 
 _No findings._
+
+### `VenueLargePreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/VenueLargePreview-d34e2321.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
+
+### `VenueSmallPreview`
+
+<img src="https://raw.githubusercontent.com/yschimke/Confetti/compose-preview/a11y/pr/renders/wearApp/VenueSmallPreview-f43a82ed.a11y.png" width="400" />
+
+| # | Level | Rule | Element | Message |
+|--:|---|---|---|---|
+| 1 | ERROR | SpeakableTextPresentCheck | androidx.compose.remote.player.view.RemoteComposePlayer | This item may not have a label readable by screen readers. |
