@@ -2,7 +2,8 @@ package dev.johnoreilly.confetti.wear.widget
 
 import android.app.PendingIntent
 import android.content.Context
-import androidx.compose.remote.creation.compose.action.pendingIntentAction
+import androidx.compose.remote.creation.compose.action.rememberPendingIntentAction
+import androidx.compose.remote.creation.compose.capture.toRemoteImageVector
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteArrangement
 import androidx.compose.remote.creation.compose.layout.RemoteBox
@@ -13,7 +14,7 @@ import androidx.compose.remote.creation.compose.layout.RemoteRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.remote.creation.compose.shapes.RemoteCircleShape
-import androidx.compose.remote.creation.compose.vector.painterRemoteVector
+import androidx.compose.remote.creation.compose.vector.RemoteVectorPainter
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.remote.creation.compose.layout.RemoteText
@@ -34,12 +35,13 @@ import androidx.compose.remote.creation.compose.state.RemoteString
 import androidx.compose.remote.creation.compose.state.RemoteTimeVariables
 import androidx.compose.remote.creation.compose.state.max
 import androidx.compose.remote.creation.compose.state.rdp
+import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.remote.creation.compose.state.rsp
+import androidx.compose.remote.creation.compose.text.RemoteFontWeight
+import androidx.compose.remote.creation.compose.text.RemoteTextOverflow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.glance.wear.AssociateWithGlanceWearWidget
 import androidx.glance.wear.GlanceWearWidget
 import androidx.glance.wear.GlanceWearWidgetService
@@ -158,12 +160,12 @@ class NowNextContent(
     private fun Heading() {
         RemoteText(
             heading(),
-            RemoteModifier.fillMaxWidth().clickable(pendingIntentAction { dayAgenda(it) }),
+            RemoteModifier.fillMaxWidth().clickable(rememberPendingIntentAction { dayAgenda(it) }),
             color = RemoteColor(colors.primary),
             fontSize = 12.rsp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = RemoteFontWeight.Bold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = RemoteTextOverflow.Ellipsis,
         )
     }
 
@@ -171,21 +173,21 @@ class NowNextContent(
     @Composable
     private fun SmallBody() {
         val first = sessions.firstOrNull() ?: return
-        WithAvatar(first, SMALL_AVATAR, RemoteModifier.fillMaxWidth().clickable(pendingIntentAction { openSession(it, first) })) {
+        WithAvatar(first, SMALL_AVATAR, RemoteModifier.fillMaxWidth().clickable(rememberPendingIntentAction { openSession(it, first) })) {
             RemoteText(
                 title(first).rs,
                 color = RemoteColor(colors.onSurface),
                 fontSize = 14.rsp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = RemoteFontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = RemoteTextOverflow.Ellipsis,
             )
             RemoteText(
                 subtitle(first, more = sessions.size - 1).rs,
                 color = RemoteColor(colors.onSurfaceVariant),
                 fontSize = 11.rsp,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = RemoteTextOverflow.Ellipsis,
             )
         }
     }
@@ -218,12 +220,12 @@ class NowNextContent(
                 ) {
                     RemoteBox(
                         RemoteModifier.size((size * 0.6f).rdp)
-                            .background(painterRemoteVector(Icons.Rounded.Person, RemoteColor(colors.onSurfaceVariant))),
+                            .background(RemoteVectorPainter(Icons.Rounded.Person.toRemoteImageVector(), RemoteColor(colors.onSurfaceVariant))),
                     )
                 }
             }
             if (photo != null || photos.isNotEmpty()) RemoteBox(RemoteModifier.width(5.rdp)) {}
-            RemoteColumn(RemoteModifier.weight(1f)) { content() }
+            RemoteColumn(RemoteModifier.weight(1f.rf)) { content() }
         }
     }
 
@@ -236,22 +238,22 @@ class NowNextContent(
                 session,
                 LARGE_AVATAR,
                 RemoteModifier.fillMaxWidth().padding(top = 2.rdp)
-                    .clickable(pendingIntentAction { openSession(it, session) }),
+                    .clickable(rememberPendingIntentAction { openSession(it, session) }),
             ) {
                 RemoteText(
                     title(session).rs,
                     color = RemoteColor(colors.onSurface),
                     fontSize = 13.rsp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = RemoteFontWeight.Bold,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = RemoteTextOverflow.Ellipsis,
                 )
                 RemoteText(
                     session.room?.name.orEmpty().rs,
                     color = RemoteColor(colors.onSurfaceVariant),
                     fontSize = 11.rsp,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = RemoteTextOverflow.Ellipsis,
                 )
             }
         }
@@ -259,7 +261,7 @@ class NowNextContent(
         if (more > 0) {
             RemoteText(
                 "+$more more".rs,
-                RemoteModifier.padding(top = 2.rdp).clickable(pendingIntentAction { dayAgenda(it) }),
+                RemoteModifier.padding(top = 2.rdp).clickable(rememberPendingIntentAction { dayAgenda(it) }),
                 color = RemoteColor(colors.primary),
                 fontSize = 11.rsp,
             )
