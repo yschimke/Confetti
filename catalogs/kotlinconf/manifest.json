@@ -1,8 +1,8 @@
 {
     "catalog": "confetti-kotlinconf",
-    "serial": 1797222578628,
-    "generatedAtEpochMs": 1797222578628,
-    "expiresAtEpochMs": 1799814578628,
+    "serial": 1797549057724,
+    "generatedAtEpochMs": 1797549057724,
+    "expiresAtEpochMs": 1800141057724,
     "minClient": 8,
     "contracts": [
         {
