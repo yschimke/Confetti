@@ -1,0 +1,121 @@
+name: Baseline Profiles
+
+# Generates the phone and Wear baseline profiles on emulators and uploads them as artifacts
+# (`baseline-profiles-android` and `baseline-profiles-wear`). Commit the generated files over
+# `androidApp/src/main/generated/baselineProfiles/` and `wearApp/src/main/generated/baselineProfiles/`.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'androidBenchmark/**'
+      - 'wearBenchmark/**'
+      - '.github/workflows/baseline-profiles.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: baseline-profiles-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate ${{ matrix.name }} profile
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: android
+            app: androidApp
+            benchmark: androidBenchmark
+            api-level: 34
+            target: google_apis
+            profile: pixel_6
+            profiles-dir: androidApp/src/main/generated/baselineProfiles
+          - name: wear
+            app: wearApp
+            benchmark: wearBenchmark
+            # API 33: the API 34 Wear image's profman crashes extracting this app's profile.
+            api-level: 33
+            target: android-wear
+            profile: wearos_large_round
+            profiles-dir: wearApp/src/main/generated/baselineProfiles
+    env:
+      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: 'true'
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Build target and generator APKs before booting
+        run: >-
+          ./gradlew --stacktrace
+          :${{ matrix.app }}:assembleNonMinifiedRelease
+          :${{ matrix.benchmark }}:assembleNonMinifiedRelease
+
+      - name: Generate profile on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          cores: 4
+          ram-size: 4096M
+          disk-size: 4G
+          profile: ${{ matrix.profile }}
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: >-
+            ./gradlew --stacktrace --no-build-cache
+            :${{ matrix.app }}:generateBaselineProfile
+            -Pbenchmark.connected=true
+
+      - name: Summarize profile
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.name }}"
+            find '${{ matrix.profiles-dir }}' -name '*.txt' -exec wc -l {} + 2>/dev/null \
+              || echo "No profile generated."
+            echo
+            git diff --stat -- '${{ matrix.profiles-dir }}' || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload generated profile
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: baseline-profiles-${{ matrix.name }}
+          path: ${{ matrix.profiles-dir }}/**
+          if-no-files-found: error
+
+      - name: Upload instrumentation results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: baseline-profiles-${{ matrix.name }}-test-results
+          path: |
+            ${{ matrix.benchmark }}/build/reports/androidTests/
+            ${{ matrix.benchmark }}/build/outputs/androidTest-results/
+          if-no-files-found: ignore
