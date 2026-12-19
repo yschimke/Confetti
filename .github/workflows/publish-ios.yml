@@ -40,6 +40,11 @@ jobs:
 
       # Kotlin/Native framework (:shared:embedAndSignAppleFrameworkForXcode) is compiled by the
       # Xcode build phase via Gradle; cache its dependencies and the Konan toolchain across runs.
+      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
+        with:
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.COO_MAVEN_TOKEN }}
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Cache KMP libraries

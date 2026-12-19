@@ -26,6 +26,11 @@ jobs:
           distribution: 'zulu'
           java-version: 17
 
+      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
+        with:
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.COO_MAVEN_TOKEN }}
       - name: Setup Gradle
         # setup-gradle@v6 (matches compose-preview.yml / design-artifacts.yml): the deprecated
         # gradle-build-action@v3.5.0 fails on Gradle 9.6.1 in its cache-cleanup init script
