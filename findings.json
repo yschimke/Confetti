@@ -426,7 +426,15 @@
     {
       "annotatedBasename": "LiveryDroidconPreview_droidcon-dea0f94d.a11y.png",
       "cleanBasename": "LiveryDroidconPreview_droidcon-dea0f94d.png",
-      "findings": [],
+      "findings": [
+        {
+          "boundsInScreen": "48,267,321,322",
+          "level": "WARNING",
+          "message": "This item's height is 21dp. Consider making the height of this touch target 48dp or larger. A parent container may be handling touch events for this item. If selecting the larger container performs the same action as selecting this item, consider defining this item as not clickable. If a different action is performed, consider increasing the size of this item.",
+          "type": "TouchTargetSizeCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
       "functionName": "LiveryDroidconPreview",
       "module": "android",
       "previewId": "dev.johnoreilly.confetti.ui.livery.LiveryPreviewsKt.LiveryDroidconPreview_droidcon",
@@ -437,7 +445,15 @@
     {
       "annotatedBasename": "LiveryKotlinConfPreview_KotlinConf-fa3081e5.a11y.png",
       "cleanBasename": "LiveryKotlinConfPreview_KotlinConf-fa3081e5.png",
-      "findings": [],
+      "findings": [
+        {
+          "boundsInScreen": "42,303,265,360",
+          "level": "WARNING",
+          "message": "This item's height is 22dp. Consider making the height of this touch target 48dp or larger. A parent container may be handling touch events for this item. If selecting the larger container performs the same action as selecting this item, consider defining this item as not clickable. If a different action is performed, consider increasing the size of this item.",
+          "type": "TouchTargetSizeCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
       "functionName": "LiveryKotlinConfPreview",
       "module": "android",
       "previewId": "dev.johnoreilly.confetti.ui.livery.LiveryPreviewsKt.LiveryKotlinConfPreview_KotlinConf",
@@ -820,6 +836,28 @@
       "variant": ""
     },
     {
+      "annotatedBasename": "SpeakerGridViewLongNamesLargeFontPreview_Phone_small_font_x1_3-f6d72328.a11y.png",
+      "cleanBasename": "SpeakerGridViewLongNamesLargeFontPreview_Phone_small_font_x1_3-f6d72328.png",
+      "findings": [],
+      "functionName": "SpeakerGridViewLongNamesLargeFontPreview",
+      "module": "shared",
+      "previewId": "dev.johnoreilly.confetti.ui.speakers.SpeakersGridViewKt.SpeakerGridViewLongNamesLargeFontPreview_Phone (small), font x1.3",
+      "rendersDir": "shared",
+      "sourceFile": "src/commonMain/kotlin/dev/johnoreilly/confetti/ui/speakers/SpeakersGridView.kt",
+      "variant": ""
+    },
+    {
+      "annotatedBasename": "SpeakerGridViewLongNamesPreview_Phone_large-ca077717.a11y.png",
+      "cleanBasename": "SpeakerGridViewLongNamesPreview_Phone_large-ca077717.png",
+      "findings": [],
+      "functionName": "SpeakerGridViewLongNamesPreview",
+      "module": "shared",
+      "previewId": "dev.johnoreilly.confetti.ui.speakers.SpeakersGridViewKt.SpeakerGridViewLongNamesPreview_Phone (large)",
+      "rendersDir": "shared",
+      "sourceFile": "src/commonMain/kotlin/dev/johnoreilly/confetti/ui/speakers/SpeakersGridView.kt",
+      "variant": ""
+    },
+    {
       "annotatedBasename": "SpeakerItemViewLoadedPreview_Phone_large-41821238.a11y.png",
       "cleanBasename": "SpeakerItemViewLoadedPreview_Phone_large-41821238.png",
       "findings": [],
@@ -862,6 +900,85 @@
       "rendersDir": "shared",
       "sourceFile": "src/commonMain/kotlin/dev/johnoreilly/confetti/ui/venue/VenueView.kt",
       "variant": ""
+    },
+    {
+      "annotatedBasename": "ChooseConferenceNarrowPreview-66cc5134.a11y.png",
+      "cleanBasename": "ChooseConferenceNarrowPreview-66cc5134.png",
+      "findings": [],
+      "functionName": "ChooseConferenceNarrowPreview",
+      "module": "tvApp",
+      "previewId": "dev.johnoreilly.confetti.tv.ui.SetupScreenPreviewsKt.ChooseConferenceNarrowPreview",
+      "rendersDir": "tvApp",
+      "sourceFile": "src/debug/java/dev/johnoreilly/confetti/tv/ui/SetupScreenPreviews.kt",
+      "variant": ""
+    },
+    {
+      "annotatedBasename": "ChooseConferenceTvPreview_width_960dp_height_540dp_dpi_320-a369ca58.a11y.png",
+      "cleanBasename": "ChooseConferenceTvPreview_width_960dp_height_540dp_dpi_320-a369ca58.png",
+      "findings": [],
+      "functionName": "ChooseConferenceTvPreview",
+      "module": "tvApp",
+      "previewId": "dev.johnoreilly.confetti.tv.ui.SetupScreenPreviewsKt.ChooseConferenceTvPreview_width=960dp,height=540dp,dpi=320",
+      "rendersDir": "tvApp",
+      "sourceFile": "src/debug/java/dev/johnoreilly/confetti/tv/ui/SetupScreenPreviews.kt",
+      "variant": "spec:width=960dp,height=540dp,dpi=320"
+    },
+    {
+      "annotatedBasename": "HallwayLiveryKotlinConfPreview_width_960dp_height_540dp_dpi_320-f7505cd3.a11y.png",
+      "cleanBasename": "HallwayLiveryKotlinConfPreview_width_960dp_height_540dp_dpi_320-f7505cd3.png",
+      "findings": [
+        {
+          "boundsInScreen": "718,921,931,954",
+          "level": "INFO",
+          "message": "This non-clickable item's speakable text: \"NEXT \u00b7 in 40 min\" is identical to that of 1 other item(s).",
+          "type": "DuplicateSpeakableTextCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
+      "functionName": "HallwayLiveryKotlinConfPreview",
+      "module": "tvApp",
+      "previewId": "dev.johnoreilly.confetti.tv.ui.DisplayPreviewsKt.HallwayLiveryKotlinConfPreview_width=960dp,height=540dp,dpi=320",
+      "rendersDir": "tvApp",
+      "sourceFile": "src/debug/java/dev/johnoreilly/confetti/tv/ui/DisplayPreviews.kt",
+      "variant": "spec:width=960dp,height=540dp,dpi=320"
+    },
+    {
+      "annotatedBasename": "HallwayLiveryTwoRoomsPreview_width_960dp_height_540dp_dpi_320-b449cc7b.a11y.png",
+      "cleanBasename": "HallwayLiveryTwoRoomsPreview_width_960dp_height_540dp_dpi_320-b449cc7b.png",
+      "findings": [
+        {
+          "boundsInScreen": "1044,254,1175,297",
+          "level": "WARNING",
+          "message": "This item's height is 22dp. Consider making the height of this touch target 48dp or larger. A parent container may be handling touch events for this item. If selecting the larger container performs the same action as selecting this item, consider defining this item as not clickable. If a different action is performed, consider increasing the size of this item.",
+          "type": "TouchTargetSizeCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
+      "functionName": "HallwayLiveryTwoRoomsPreview",
+      "module": "tvApp",
+      "previewId": "dev.johnoreilly.confetti.tv.ui.DisplayPreviewsKt.HallwayLiveryTwoRoomsPreview_width=960dp,height=540dp,dpi=320",
+      "rendersDir": "tvApp",
+      "sourceFile": "src/debug/java/dev/johnoreilly/confetti/tv/ui/DisplayPreviews.kt",
+      "variant": "spec:width=960dp,height=540dp,dpi=320"
+    },
+    {
+      "annotatedBasename": "HallwayNativePreview_width_960dp_height_540dp_dpi_320-6131a7db.a11y.png",
+      "cleanBasename": "HallwayNativePreview_width_960dp_height_540dp_dpi_320-6131a7db.png",
+      "findings": [
+        {
+          "boundsInScreen": "718,921,931,954",
+          "level": "INFO",
+          "message": "This non-clickable item's speakable text: \"NEXT \u00b7 in 40 min\" is identical to that of 1 other item(s).",
+          "type": "DuplicateSpeakableTextCheck",
+          "viewDescription": "android.widget.TextView"
+        }
+      ],
+      "functionName": "HallwayNativePreview",
+      "module": "tvApp",
+      "previewId": "dev.johnoreilly.confetti.tv.ui.DisplayPreviewsKt.HallwayNativePreview_width=960dp,height=540dp,dpi=320",
+      "rendersDir": "tvApp",
+      "sourceFile": "src/debug/java/dev/johnoreilly/confetti/tv/ui/DisplayPreviews.kt",
+      "variant": "spec:width=960dp,height=540dp,dpi=320"
     },
     {
       "annotatedBasename": "BookmarksPreview_Devices_Large_Round-e89fefb0.a11y.png",
