@@ -1,8 +1,8 @@
 {
     "catalog": "confetti-kotlinconf",
-    "serial": 1797678493336,
-    "generatedAtEpochMs": 1797678493336,
-    "expiresAtEpochMs": 1800270493336,
+    "serial": 1797759863294,
+    "generatedAtEpochMs": 1797759863294,
+    "expiresAtEpochMs": 1800351863294,
     "minClient": 8,
     "contracts": [
         {
@@ -51,6 +51,18 @@
                     "title": "Break",
                     "room": "Keynote, Room 14",
                     "time": "10:00 – 10:15",
+                    "coffee": true
+                },
+                "devfest": {
+                    "title": "Lunch",
+                    "room": "Hall",
+                    "time": "12:30 – 13:30",
+                    "coffee": true
+                },
+                "androidmakers": {
+                    "title": "Coffee break",
+                    "room": "Foyer",
+                    "time": "10:40 – 11:00",
                     "coffee": true
                 },
                 "social": {
@@ -127,6 +139,22 @@
                     "tagline": "The Kotlin conference, by JetBrains.",
                     "live": true,
                     "ticketsUrl": "https://kotlinconf.com"
+                },
+                "devfest": {
+                    "name": "DevFest Lyon 2026",
+                    "dates": "Oct 15–16, 2026",
+                    "location": "Lyon",
+                    "tagline": "Your local Google Developer Group's festival.",
+                    "live": true,
+                    "ticketsUrl": "https://gdg.community.dev"
+                },
+                "androidmakers": {
+                    "name": "Android Makers 2026",
+                    "dates": "Apr 9–10, 2026",
+                    "location": "Paris",
+                    "tagline": "The Android conference in Paris, by droidcon.",
+                    "live": true,
+                    "ticketsUrl": "https://androidmakers.droidcon.com"
                 },
                 "long": {
                     "name": "A conference name that is forty chars xx",
@@ -400,6 +428,20 @@
                     "cta": "Book a seat",
                     "url": "https://kotlinconf.com/workshops"
                 },
+                "devfest": {
+                    "eyebrow": "Codelabs",
+                    "headline": "Build with Gemini, hands on",
+                    "body": "Bring your laptop: codelabs run all afternoon in room B.",
+                    "cta": "See codelabs",
+                    "url": "https://gdg.community.dev"
+                },
+                "androidmakers": {
+                    "eyebrow": "Tonight",
+                    "headline": "Makers party on the rooftop",
+                    "body": "Drinks and demos after the last talk. Badge required.",
+                    "cta": "See details",
+                    "url": "https://androidmakers.droidcon.com"
+                },
                 "long": {
                     "eyebrow": "Twenty chars eyebrow",
                     "headline": "A headline that runs to forty-eight characters x",
@@ -428,6 +470,12 @@
                 },
                 "kotlinconf": {
                     "title": "Speakers"
+                },
+                "devfest": {
+                    "title": "14:00"
+                },
+                "androidmakers": {
+                    "title": "11:00"
                 },
                 "long": {
                     "title": "A section title at its forty-char limit!"
@@ -478,6 +526,18 @@
                     "time": "May 21 09:00 - 09:45",
                     "room": "Auditorium"
                 },
+                "devfest": {
+                    "title": "Gemini in your Android app",
+                    "time": "Oct 15 14:00 - 14:40",
+                    "room": "Amphi A",
+                    "roomLink": true
+                },
+                "androidmakers": {
+                    "title": "Edge-to-edge, for real this time",
+                    "time": "Apr 9 11:00 - 11:40",
+                    "room": "Moebius",
+                    "roomLink": true
+                },
                 "long": {
                     "title": "A very long session title that keeps going to check how the header wraps at three lines and then ellipsizes it, at 120",
                     "time": "Thirty-two characters of time xx",
@@ -489,7 +549,7 @@
         {
             "id": "confetti/session",
             "major": 1,
-            "minor": 1,
+            "minor": 2,
             "title": "Session card",
             "inputs": {
                 "title": {
@@ -522,6 +582,12 @@
                 "bookmarked": {
                     "type": "bool",
                     "default": false
+                },
+                "bookmarkable": {
+                    "type": "bool",
+                    "default": true,
+                    "description": "false where the app has no bookmarks (a TV display): hide the bookmark button",
+                    "since": 2
                 }
             },
             "lists": {
@@ -597,6 +663,36 @@
                         }
                     ]
                 },
+                "devfest": {
+                    "title": "Gemini in your Android app",
+                    "speakers": "Sam Rivera",
+                    "room": "Amphi A",
+                    "time": "14:00 – 14:40",
+                    "tag": "AI",
+                    "live": true,
+                    "bookmarked": true,
+                    "speakerList": [
+                        {
+                            "name": "Sam Rivera",
+                            "id": "speaker-1"
+                        }
+                    ]
+                },
+                "androidmakers": {
+                    "title": "Edge-to-edge, for real this time",
+                    "speakers": "Camille Martin",
+                    "room": "Moebius",
+                    "time": "11:00 – 11:40",
+                    "tag": "UI",
+                    "live": false,
+                    "bookmarked": true,
+                    "speakerList": [
+                        {
+                            "name": "Camille Martin",
+                            "id": "speaker-1"
+                        }
+                    ]
+                },
                 "long": {
                     "title": "A very long session title that keeps going to check how the card wraps at two lines and then ellipsizes the rest",
                     "speakers": "Speaker One, Speaker Two, Speaker Three, Speaker Four",
@@ -619,6 +715,25 @@
                         {
                             "name": "Speaker Four",
                             "id": "speaker-4"
+                        }
+                    ]
+                },
+                "no-bookmarks": {
+                    "title": "Building adaptive apps with Compose",
+                    "speakers": "Jane Doe, John Smith",
+                    "room": "Hall 1",
+                    "time": "10:30 – 11:10",
+                    "tag": "compose",
+                    "live": true,
+                    "bookmarkable": false,
+                    "speakerList": [
+                        {
+                            "name": "Jane Doe",
+                            "id": "speaker-1"
+                        },
+                        {
+                            "name": "John Smith",
+                            "id": "speaker-2"
                         }
                     ]
                 }
@@ -703,6 +818,34 @@
                         }
                     ]
                 },
+                "devfest": {
+                    "name": "Sam Rivera",
+                    "tagline": "GDE, Android · Studio Nord",
+                    "socials": [
+                        {
+                            "label": "GitHub",
+                            "url": "https://github.com"
+                        },
+                        {
+                            "label": "Web",
+                            "url": "https://developers.google.com"
+                        }
+                    ]
+                },
+                "androidmakers": {
+                    "name": "Camille Martin",
+                    "tagline": "Android engineer · Atelier",
+                    "socials": [
+                        {
+                            "label": "Bluesky",
+                            "url": "https://bsky.app"
+                        },
+                        {
+                            "label": "GitHub",
+                            "url": "https://github.com"
+                        }
+                    ]
+                },
                 "long": {
                     "name": "A speaker name that runs to sixty characters, just to check!",
                     "tagline": "A job title and a company name that wraps over two lines and keeps on going on.",
@@ -775,6 +918,21 @@
                     "tagline": "Kotlin team · JetBrains",
                     "sessions": "Keynote"
                 },
+                "devfest": {
+                    "name": "Sam Rivera",
+                    "tagline": "GDE, Android · Studio Nord",
+                    "sessions": "1 session"
+                },
+                "androidmakers": {
+                    "name": "Camille Martin",
+                    "tagline": "Android engineer · Atelier",
+                    "sessions": "2 sessions"
+                },
+                "creator": {
+                    "name": "John O'Reilly",
+                    "tagline": "Creator of Confetti",
+                    "sessions": "1 session"
+                },
                 "long": {
                     "name": "A speaker name that runs to sixty characters, just to check!",
                     "tagline": "A job title and a company name that wraps over two lines and keeps on going on.",
@@ -799,6 +957,12 @@
                 },
                 "kotlinconf": {
                     "title": "KotlinConf 2026"
+                },
+                "devfest": {
+                    "title": "DevFest Lyon 2026"
+                },
+                "androidmakers": {
+                    "title": "Android Makers 2026"
                 },
                 "long": {
                     "title": "A conference name that is forty chars xx"
@@ -851,7 +1015,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-countdown",
@@ -861,7 +1028,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-header",
@@ -871,7 +1041,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-header-shader",
@@ -882,7 +1055,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-now-next",
@@ -892,7 +1068,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-promo",
@@ -901,7 +1080,10 @@
             "author": "confetti",
             "tags": {
                 "series": "kotlinconf"
-            }
+            },
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-section",
@@ -911,7 +1093,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-section-wear",
@@ -933,7 +1118,25 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
+        },
+        {
+            "id": "kotlinconf-session-confetti-talk",
+            "contract": "confetti/session@1",
+            "title": "KotlinConf: the Confetti talk",
+            "author": "confetti",
+            "variant": "confetti-talk",
+            "tags": {
+                "series": "kotlinconf",
+                "session": "368995"
+            },
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-session-header",
@@ -943,7 +1146,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-session-header-wear",
@@ -967,7 +1173,10 @@
                 "series": "kotlinconf",
                 "session": "1148503"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-session-lightning",
@@ -979,7 +1188,10 @@
                 "series": "kotlinconf",
                 "tag": "Lightning talk"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-session-wear",
@@ -1001,7 +1213,40 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
+        },
+        {
+            "id": "kotlinconf-speaker-creator",
+            "contract": "confetti/speaker@1",
+            "title": "John O'Reilly's card",
+            "author": "confetti",
+            "variant": "creator",
+            "tags": {
+                "series": "kotlinconf",
+                "speaker": "0392772c-28d4-47f6-bd39-47d743fb4a81"
+            },
+            "install": "Always",
+            "examples": [
+                "creator"
+            ]
+        },
+        {
+            "id": "kotlinconf-speaker-creator-1",
+            "contract": "confetti/speaker@1",
+            "title": "John O'Reilly's card",
+            "author": "confetti",
+            "variant": "creator-1",
+            "tags": {
+                "series": "kotlinconf",
+                "speaker": "DZDWL8"
+            },
+            "install": "Always",
+            "examples": [
+                "creator"
+            ]
         },
         {
             "id": "kotlinconf-speaker-header",
@@ -1011,7 +1256,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-speaker-header-wear",
@@ -1033,7 +1281,10 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         },
         {
             "id": "kotlinconf-venue",
@@ -1043,13 +1294,16 @@
             "tags": {
                 "series": "kotlinconf"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "kotlinconf"
+            ]
         }
     ],
     "templates": [
         {
-            "sha256": "749c2e48fdb687d6a6cfabf88fc48cb9b97153a83246363368a369f1f5072a4c",
-            "bytes": 2336,
+            "sha256": "2ea1be2c8525bc230febc9dedf0769d623f708483c0a8749b1877143ed0feac0",
+            "bytes": 3761,
             "designId": "kotlinconf-break",
             "contract": "confetti/break@1",
             "target": {
@@ -1420,7 +1674,7 @@
             ]
         },
         {
-            "sha256": "e365a60756fe7100029cf5aa6300483f67d639f0c92438bd1b4197a8f00d9a0f",
+            "sha256": "b7726d0bcaba7564e45f8eb3117ccbae93c49aa48155a9cfc954f324ee04ad78",
             "bytes": 993,
             "designId": "kotlinconf-section-wear",
             "contract": "confetti/section@1",
@@ -1447,8 +1701,8 @@
             }
         },
         {
-            "sha256": "3db34756464eafea61b568f7ee37331837d68fd7e0016d9d4166c8f932c59820",
-            "bytes": 4469,
+            "sha256": "850e90d57ff3bcb3afa69ff9f736c9f3f964cc69715ab3571b14f1fb5d029531",
+            "bytes": 4716,
             "designId": "kotlinconf-session",
             "contract": "confetti/session@1",
             "target": {
@@ -1470,8 +1724,8 @@
                 "theme.onSurface",
                 "theme.onSurfaceVariant",
                 "bookmarked",
-                "time",
                 "live",
+                "time",
                 "room",
                 "title",
                 "speakerList.count",
@@ -1483,7 +1737,8 @@
                 "speakerList.2.name",
                 "speakerList.3.id",
                 "speakerList.3.name",
-                "tag"
+                "tag",
+                "bookmarkable"
             ],
             "requiresMinor": 1,
             "emits": [
@@ -1606,8 +1861,124 @@
             ]
         },
         {
-            "sha256": "6e2b7734e2f2e990f70d09033ad3ea4763855f163edb5cea8c34d1fdb998c312",
-            "bytes": 2510,
+            "sha256": "c44da9b8654574c84c5de12a5e2c1a9eba2e1f41c3a59f664d8cd9428f91e1f4",
+            "bytes": 5776,
+            "designId": "kotlinconf-session-confetti-talk",
+            "contract": "confetti/session@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280,
+                    "maxWidthDp": 4000
+                }
+            },
+            "reads": [
+                "theme.primary",
+                "theme.onPrimary",
+                "theme.secondary",
+                "theme.tertiary",
+                "theme.surface",
+                "theme.onSurface",
+                "theme.onSurfaceVariant",
+                "bookmarked",
+                "live",
+                "time",
+                "room",
+                "title",
+                "speakerList.count",
+                "speakerList.0.id",
+                "speakerList.0.name",
+                "speakerList.1.id",
+                "speakerList.1.name",
+                "speakerList.2.id",
+                "speakerList.2.name",
+                "speakerList.3.id",
+                "speakerList.3.name",
+                "tag",
+                "bookmarkable"
+            ],
+            "requiresMinor": 1,
+            "emits": [
+                "open",
+                "openSpeaker",
+                "bookmark"
+            ],
+            "assets": [
+                "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+                "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+                "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+                "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1"
+            ],
+            "fonts": [
+                "Poppins"
+            ],
+            "features": [
+                "particles"
+            ]
+        },
+        {
+            "sha256": "a0a84e068ac46b18e6d3e3d26b72ef73cea3d73243f0b8f6b5ccda2054b1fb23",
+            "bytes": 13465,
+            "designId": "kotlinconf-session-confetti-talk",
+            "contract": "confetti/session@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280
+                }
+            },
+            "reads": [
+                "theme.primary",
+                "theme.onPrimary",
+                "theme.secondary",
+                "theme.tertiary",
+                "theme.surface",
+                "theme.onSurface",
+                "theme.onSurfaceVariant",
+                "bookmarked",
+                "live",
+                "time",
+                "room",
+                "title",
+                "speakerList.count",
+                "speakerList.0.id",
+                "speakerList.0.name",
+                "speakerList.1.id",
+                "speakerList.1.name",
+                "speakerList.2.id",
+                "speakerList.2.name",
+                "speakerList.3.id",
+                "speakerList.3.name",
+                "tag",
+                "bookmarkable"
+            ],
+            "requiresMinor": 1,
+            "emits": [
+                "open",
+                "openSpeaker",
+                "bookmark"
+            ],
+            "assets": [
+                "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+                "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+                "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+                "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1"
+            ],
+            "fonts": [
+                "Poppins"
+            ]
+        },
+        {
+            "sha256": "259e740b551e2ef6a971b48448b68a86fed78505a6e16d875abd290e217b7c39",
+            "bytes": 2505,
             "designId": "kotlinconf-session-header",
             "contract": "confetti/session-header@1",
             "target": {
@@ -1679,8 +2050,8 @@
             }
         },
         {
-            "sha256": "c88280ab47e34df83437dc743720a5b6f7aae33f3df4edde52a51c1559ad82cd",
-            "bytes": 4685,
+            "sha256": "861eb72127912f66e0a4ccfdb756d240e9d2de3e33d3b21c2e73ad25ac77e893",
+            "bytes": 4960,
             "designId": "kotlinconf-session-keynote",
             "contract": "confetti/session@1",
             "target": {
@@ -1714,7 +2085,8 @@
                 "speakerList.2.name",
                 "speakerList.3.id",
                 "speakerList.3.name",
-                "room"
+                "room",
+                "bookmarkable"
             ],
             "requiresMinor": 1,
             "emits": [
@@ -1733,8 +2105,8 @@
             ]
         },
         {
-            "sha256": "e6051b4b07030b3645418a69e403e18b97703a9f6f36949416429a8db5afac68",
-            "bytes": 4579,
+            "sha256": "8f501a93a695b857157b3cd10cb02b95766a9abebdeec7ac7f033a7bfb843fd4",
+            "bytes": 4826,
             "designId": "kotlinconf-session-lightning",
             "contract": "confetti/session@1",
             "target": {
@@ -1756,8 +2128,8 @@
                 "theme.onSurface",
                 "theme.onSurfaceVariant",
                 "bookmarked",
-                "time",
                 "live",
+                "time",
                 "room",
                 "title",
                 "speakerList.count",
@@ -1769,7 +2141,8 @@
                 "speakerList.2.name",
                 "speakerList.3.id",
                 "speakerList.3.name",
-                "tag"
+                "tag",
+                "bookmarkable"
             ],
             "requiresMinor": 1,
             "emits": [
@@ -1826,7 +2199,7 @@
             }
         },
         {
-            "sha256": "7dbc283e2e06cd28d447c67263f8f8c887d00dbdd1e7534b8242c5d83af730af",
+            "sha256": "afa2edd45eb9771d27815b48f1c9bfc0f8c3ac04bad9f02277cbc6ae342b7620",
             "bytes": 2198,
             "designId": "kotlinconf-speaker",
             "contract": "confetti/speaker@1",
@@ -1867,8 +2240,76 @@
             ]
         },
         {
-            "sha256": "2e445fb7d2a59988defc65792b55bf733e70085e33c4e0048b517aad36141141",
-            "bytes": 5325,
+            "sha256": "faff35e42c41fce22b9f09a99f21411dc25966043da2c017c86b92eebd342e5e",
+            "bytes": 3766,
+            "designId": "kotlinconf-speaker-creator",
+            "contract": "confetti/speaker@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280
+                }
+            },
+            "reads": [
+                "photo",
+                "name",
+                "tagline",
+                "sessions"
+            ],
+            "emits": [
+                "open"
+            ],
+            "assets": [
+                "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+                "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+                "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+                "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1"
+            ],
+            "fonts": [
+                "Poppins"
+            ]
+        },
+        {
+            "sha256": "faff35e42c41fce22b9f09a99f21411dc25966043da2c017c86b92eebd342e5e",
+            "bytes": 3766,
+            "designId": "kotlinconf-speaker-creator-1",
+            "contract": "confetti/speaker@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280
+                }
+            },
+            "reads": [
+                "photo",
+                "name",
+                "tagline",
+                "sessions"
+            ],
+            "emits": [
+                "open"
+            ],
+            "assets": [
+                "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+                "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+                "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+                "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1"
+            ],
+            "fonts": [
+                "Poppins"
+            ]
+        },
+        {
+            "sha256": "1ce0a721102decfbac96812537312090ed94025ba8ae9f3f6bdca843f91ef805",
+            "bytes": 5316,
             "designId": "kotlinconf-speaker-header",
             "contract": "confetti/speaker-header@1",
             "target": {
@@ -2113,56 +2554,6 @@
                     "type": "color",
                     "argb": 4284175984
                 }
-            }
-        }
-    ],
-    "placements": [
-        {
-            "id": "kotlinconf-session-survey",
-            "placement": "session.footer",
-            "template": {
-                "designId": "kotlinconf-promo"
-            },
-            "data": {
-                "eyebrow": "1 minute",
-                "headline": "How was this session?",
-                "body": "Rate it and help speakers improve their talks.",
-                "cta": "Rate session",
-                "url": "https://kotlinconf.com/feedback"
-            },
-            "priority": 5,
-            "conditions": {
-                "segments": [
-                    "conference:kotlinconf2026"
-                ]
-            },
-            "frequency": {
-                "maxImpressions": 1,
-                "perSeconds": 3600
-            }
-        },
-        {
-            "id": "kotlinconf-workshops",
-            "placement": "home.feed",
-            "template": {
-                "designId": "kotlinconf-promo"
-            },
-            "data": {
-                "eyebrow": "Workshops",
-                "headline": "Hands-on Compose Multiplatform",
-                "body": "A full-day workshop the day before the conference. 12 seats left.",
-                "cta": "Book a seat",
-                "url": "https://kotlinconf.com/workshops"
-            },
-            "priority": 20,
-            "endEpochMs": 1779260400000,
-            "conditions": {
-                "segments": [
-                    "conference:kotlinconf2026"
-                ],
-                "excludeSegments": [
-                    "workshop-booked"
-                ]
             }
         }
     ],

@@ -1,8 +1,8 @@
 {
     "catalog": "confetti-droidcon",
-    "serial": 1797678548398,
-    "generatedAtEpochMs": 1797678548398,
-    "expiresAtEpochMs": 1800270548398,
+    "serial": 1797759863164,
+    "generatedAtEpochMs": 1797759863164,
+    "expiresAtEpochMs": 1800351863164,
     "minClient": 2,
     "contracts": [
         {
@@ -51,6 +51,18 @@
                     "title": "Break",
                     "room": "Keynote, Room 14",
                     "time": "10:00 – 10:15",
+                    "coffee": true
+                },
+                "devfest": {
+                    "title": "Lunch",
+                    "room": "Hall",
+                    "time": "12:30 – 13:30",
+                    "coffee": true
+                },
+                "androidmakers": {
+                    "title": "Coffee break",
+                    "room": "Foyer",
+                    "time": "10:40 – 11:00",
                     "coffee": true
                 },
                 "social": {
@@ -127,6 +139,22 @@
                     "tagline": "The Kotlin conference, by JetBrains.",
                     "live": true,
                     "ticketsUrl": "https://kotlinconf.com"
+                },
+                "devfest": {
+                    "name": "DevFest Lyon 2026",
+                    "dates": "Oct 15–16, 2026",
+                    "location": "Lyon",
+                    "tagline": "Your local Google Developer Group's festival.",
+                    "live": true,
+                    "ticketsUrl": "https://gdg.community.dev"
+                },
+                "androidmakers": {
+                    "name": "Android Makers 2026",
+                    "dates": "Apr 9–10, 2026",
+                    "location": "Paris",
+                    "tagline": "The Android conference in Paris, by droidcon.",
+                    "live": true,
+                    "ticketsUrl": "https://androidmakers.droidcon.com"
                 },
                 "long": {
                     "name": "A conference name that is forty chars xx",
@@ -400,6 +428,20 @@
                     "cta": "Book a seat",
                     "url": "https://kotlinconf.com/workshops"
                 },
+                "devfest": {
+                    "eyebrow": "Codelabs",
+                    "headline": "Build with Gemini, hands on",
+                    "body": "Bring your laptop: codelabs run all afternoon in room B.",
+                    "cta": "See codelabs",
+                    "url": "https://gdg.community.dev"
+                },
+                "androidmakers": {
+                    "eyebrow": "Tonight",
+                    "headline": "Makers party on the rooftop",
+                    "body": "Drinks and demos after the last talk. Badge required.",
+                    "cta": "See details",
+                    "url": "https://androidmakers.droidcon.com"
+                },
                 "long": {
                     "eyebrow": "Twenty chars eyebrow",
                     "headline": "A headline that runs to forty-eight characters x",
@@ -428,6 +470,12 @@
                 },
                 "kotlinconf": {
                     "title": "Speakers"
+                },
+                "devfest": {
+                    "title": "14:00"
+                },
+                "androidmakers": {
+                    "title": "11:00"
                 },
                 "long": {
                     "title": "A section title at its forty-char limit!"
@@ -478,6 +526,18 @@
                     "time": "May 21 09:00 - 09:45",
                     "room": "Auditorium"
                 },
+                "devfest": {
+                    "title": "Gemini in your Android app",
+                    "time": "Oct 15 14:00 - 14:40",
+                    "room": "Amphi A",
+                    "roomLink": true
+                },
+                "androidmakers": {
+                    "title": "Edge-to-edge, for real this time",
+                    "time": "Apr 9 11:00 - 11:40",
+                    "room": "Moebius",
+                    "roomLink": true
+                },
                 "long": {
                     "title": "A very long session title that keeps going to check how the header wraps at three lines and then ellipsizes it, at 120",
                     "time": "Thirty-two characters of time xx",
@@ -489,7 +549,7 @@
         {
             "id": "confetti/session",
             "major": 1,
-            "minor": 1,
+            "minor": 2,
             "title": "Session card",
             "inputs": {
                 "title": {
@@ -522,6 +582,12 @@
                 "bookmarked": {
                     "type": "bool",
                     "default": false
+                },
+                "bookmarkable": {
+                    "type": "bool",
+                    "default": true,
+                    "description": "false where the app has no bookmarks (a TV display): hide the bookmark button",
+                    "since": 2
                 }
             },
             "lists": {
@@ -597,6 +663,36 @@
                         }
                     ]
                 },
+                "devfest": {
+                    "title": "Gemini in your Android app",
+                    "speakers": "Sam Rivera",
+                    "room": "Amphi A",
+                    "time": "14:00 – 14:40",
+                    "tag": "AI",
+                    "live": true,
+                    "bookmarked": true,
+                    "speakerList": [
+                        {
+                            "name": "Sam Rivera",
+                            "id": "speaker-1"
+                        }
+                    ]
+                },
+                "androidmakers": {
+                    "title": "Edge-to-edge, for real this time",
+                    "speakers": "Camille Martin",
+                    "room": "Moebius",
+                    "time": "11:00 – 11:40",
+                    "tag": "UI",
+                    "live": false,
+                    "bookmarked": true,
+                    "speakerList": [
+                        {
+                            "name": "Camille Martin",
+                            "id": "speaker-1"
+                        }
+                    ]
+                },
                 "long": {
                     "title": "A very long session title that keeps going to check how the card wraps at two lines and then ellipsizes the rest",
                     "speakers": "Speaker One, Speaker Two, Speaker Three, Speaker Four",
@@ -619,6 +715,25 @@
                         {
                             "name": "Speaker Four",
                             "id": "speaker-4"
+                        }
+                    ]
+                },
+                "no-bookmarks": {
+                    "title": "Building adaptive apps with Compose",
+                    "speakers": "Jane Doe, John Smith",
+                    "room": "Hall 1",
+                    "time": "10:30 – 11:10",
+                    "tag": "compose",
+                    "live": true,
+                    "bookmarkable": false,
+                    "speakerList": [
+                        {
+                            "name": "Jane Doe",
+                            "id": "speaker-1"
+                        },
+                        {
+                            "name": "John Smith",
+                            "id": "speaker-2"
                         }
                     ]
                 }
@@ -703,6 +818,34 @@
                         }
                     ]
                 },
+                "devfest": {
+                    "name": "Sam Rivera",
+                    "tagline": "GDE, Android · Studio Nord",
+                    "socials": [
+                        {
+                            "label": "GitHub",
+                            "url": "https://github.com"
+                        },
+                        {
+                            "label": "Web",
+                            "url": "https://developers.google.com"
+                        }
+                    ]
+                },
+                "androidmakers": {
+                    "name": "Camille Martin",
+                    "tagline": "Android engineer · Atelier",
+                    "socials": [
+                        {
+                            "label": "Bluesky",
+                            "url": "https://bsky.app"
+                        },
+                        {
+                            "label": "GitHub",
+                            "url": "https://github.com"
+                        }
+                    ]
+                },
                 "long": {
                     "name": "A speaker name that runs to sixty characters, just to check!",
                     "tagline": "A job title and a company name that wraps over two lines and keeps on going on.",
@@ -775,6 +918,21 @@
                     "tagline": "Kotlin team · JetBrains",
                     "sessions": "Keynote"
                 },
+                "devfest": {
+                    "name": "Sam Rivera",
+                    "tagline": "GDE, Android · Studio Nord",
+                    "sessions": "1 session"
+                },
+                "androidmakers": {
+                    "name": "Camille Martin",
+                    "tagline": "Android engineer · Atelier",
+                    "sessions": "2 sessions"
+                },
+                "creator": {
+                    "name": "John O'Reilly",
+                    "tagline": "Creator of Confetti",
+                    "sessions": "1 session"
+                },
                 "long": {
                     "name": "A speaker name that runs to sixty characters, just to check!",
                     "tagline": "A job title and a company name that wraps over two lines and keeps on going on.",
@@ -799,6 +957,12 @@
                 },
                 "kotlinconf": {
                     "title": "KotlinConf 2026"
+                },
+                "devfest": {
+                    "title": "DevFest Lyon 2026"
+                },
+                "androidmakers": {
+                    "title": "Android Makers 2026"
                 },
                 "long": {
                     "title": "A conference name that is forty chars xx"
@@ -851,7 +1015,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-countdown",
@@ -861,7 +1028,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-header",
@@ -871,7 +1041,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-now-next",
@@ -881,7 +1054,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-promo",
@@ -890,7 +1066,10 @@
             "author": "confetti",
             "tags": {
                 "series": "droidcon"
-            }
+            },
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-section",
@@ -900,7 +1079,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-section-wear",
@@ -922,7 +1104,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-session-header",
@@ -932,7 +1117,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-session-header-wear",
@@ -966,7 +1154,40 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
+        },
+        {
+            "id": "droidcon-speaker-creator",
+            "contract": "confetti/speaker@1",
+            "title": "John O'Reilly's card",
+            "author": "confetti",
+            "variant": "creator",
+            "tags": {
+                "series": "droidcon",
+                "speaker": "0392772c-28d4-47f6-bd39-47d743fb4a81"
+            },
+            "install": "Always",
+            "examples": [
+                "creator"
+            ]
+        },
+        {
+            "id": "droidcon-speaker-creator-1",
+            "contract": "confetti/speaker@1",
+            "title": "John O'Reilly's card",
+            "author": "confetti",
+            "variant": "creator-1",
+            "tags": {
+                "series": "droidcon",
+                "speaker": "DZDWL8"
+            },
+            "install": "Always",
+            "examples": [
+                "creator"
+            ]
         },
         {
             "id": "droidcon-speaker-header",
@@ -976,7 +1197,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-speaker-header-wear",
@@ -998,7 +1222,10 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         },
         {
             "id": "droidcon-venue",
@@ -1008,13 +1235,16 @@
             "tags": {
                 "series": "droidcon"
             },
-            "install": "Always"
+            "install": "Always",
+            "examples": [
+                "default"
+            ]
         }
     ],
     "templates": [
         {
-            "sha256": "7a31c16417b8a9defa4fba4c5a4409ce9f3de2d5f86567e9548d57b84daa64bc",
-            "bytes": 2386,
+            "sha256": "78c09deb205eb23785daa6e0480807c7af09ec224b2820b11bd84a068d1c1539",
+            "bytes": 3811,
             "designId": "droidcon-break",
             "contract": "confetti/break@1",
             "target": {
@@ -1287,8 +1517,8 @@
             ]
         },
         {
-            "sha256": "99904bd698b7533b506d7c4cd724238666a62954c9c32c71122b4699a390b9ff",
-            "bytes": 909,
+            "sha256": "d54889130f968edd8b1e91c137ae5a9dc75094e83718f84cb24d7d1bd297b126",
+            "bytes": 861,
             "designId": "droidcon-section-wear",
             "contract": "confetti/section@1",
             "target": {
@@ -1312,8 +1542,8 @@
             }
         },
         {
-            "sha256": "5ac60e385d37446567706af6e30cc1245d35a5dca468c62746b27f6e9d8075a1",
-            "bytes": 4416,
+            "sha256": "e0621ab4893804585cee1a103d2d14f4a845cf9c92fc6141390a9df6b5bd7a1f",
+            "bytes": 4762,
             "designId": "droidcon-session",
             "contract": "confetti/session@1",
             "target": {
@@ -1335,8 +1565,8 @@
                 "theme.onSurface",
                 "theme.onSurfaceVariant",
                 "bookmarked",
-                "time",
                 "live",
+                "time",
                 "room",
                 "title",
                 "speakerList.count",
@@ -1348,7 +1578,8 @@
                 "speakerList.2.name",
                 "speakerList.3.id",
                 "speakerList.3.name",
-                "tag"
+                "tag",
+                "bookmarkable"
             ],
             "requiresMinor": 1,
             "emits": [
@@ -1467,8 +1698,8 @@
             ]
         },
         {
-            "sha256": "78faaed9252a6e763d86ca79f856588a9e1c12435156a44212afdf70112e0d62",
-            "bytes": 2065,
+            "sha256": "2aff689be59f84f7e6197331c6111d04f2f8992d0b4aabffbd367ba6e67394b0",
+            "bytes": 2060,
             "designId": "droidcon-session-header",
             "contract": "confetti/session-header@1",
             "target": {
@@ -1572,7 +1803,7 @@
             }
         },
         {
-            "sha256": "1873fe73357487c97accd706ac79d7eb7ba4f9e7311c2f75463c55038b69a660",
+            "sha256": "0913864b3ab63cfc978b856b99eb1677d9fb26d30c1501d18c0ff6117f915f2f",
             "bytes": 2050,
             "designId": "droidcon-speaker",
             "contract": "confetti/speaker@1",
@@ -1611,8 +1842,72 @@
             ]
         },
         {
-            "sha256": "2c4e6aea4a0c38caa6aa31af1cace18be78daa08d8e3607d60f738e4be8775c3",
-            "bytes": 4682,
+            "sha256": "f7ef1b91d7922908394b90cb3f62ba38a167dd75f4c4cae75c03bcad3ba5b4e7",
+            "bytes": 3769,
+            "designId": "droidcon-speaker-creator",
+            "contract": "confetti/speaker@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280
+                }
+            },
+            "reads": [
+                "photo",
+                "name",
+                "tagline",
+                "sessions"
+            ],
+            "emits": [
+                "open"
+            ],
+            "assets": [
+                "95837e182baeeada83368f7748db28357f0a1b75c6b84ff7065b5edf933c8e18",
+                "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+            ],
+            "fonts": [
+                "Space Mono"
+            ]
+        },
+        {
+            "sha256": "f7ef1b91d7922908394b90cb3f62ba38a167dd75f4c4cae75c03bcad3ba5b4e7",
+            "bytes": 3769,
+            "designId": "droidcon-speaker-creator-1",
+            "contract": "confetti/speaker@1",
+            "target": {
+                "surface": "in-app",
+                "rcApiLevel": 7,
+                "profiles": [
+                    "androidx"
+                ],
+                "size": {
+                    "minWidthDp": 280
+                }
+            },
+            "reads": [
+                "photo",
+                "name",
+                "tagline",
+                "sessions"
+            ],
+            "emits": [
+                "open"
+            ],
+            "assets": [
+                "95837e182baeeada83368f7748db28357f0a1b75c6b84ff7065b5edf933c8e18",
+                "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+            ],
+            "fonts": [
+                "Space Mono"
+            ]
+        },
+        {
+            "sha256": "505fa3bf5ca59e298f6a1756735d0b9467b21da0ad538be19b227314181182e2",
+            "bytes": 4664,
             "designId": "droidcon-speaker-header",
             "contract": "confetti/speaker-header@1",
             "target": {
@@ -1851,63 +2146,6 @@
                     "type": "color",
                     "argb": 4283061603
                 }
-            }
-        }
-    ],
-    "placements": [
-        {
-            "id": "droidcon-london-party",
-            "placement": "home.feed",
-            "template": {
-                "designId": "droidcon-promo"
-            },
-            "data": {
-                "eyebrow": "TONIGHT",
-                "headline": "Community party at 7pm",
-                "body": "Drinks, demos and the famous droidcon quiz. Badge required.",
-                "cta": "SEE DETAILS",
-                "url": "https://london.droidcon.com/party"
-            },
-            "priority": 20,
-            "startEpochMs": 1793275200000,
-            "endEpochMs": 1793314800000,
-            "conditions": {
-                "segments": [
-                    "conference:droidconlondon2026"
-                ]
-            },
-            "frequency": {
-                "maxImpressions": 3,
-                "perSeconds": 86400
-            }
-        },
-        {
-            "id": "droidcon-sponsor-booth",
-            "placement": "speaker.footer",
-            "template": {
-                "designId": "droidcon-promo"
-            },
-            "data": {
-                "eyebrow": "SPONSOR",
-                "headline": "Meet the team at booth 12",
-                "body": "Live demos every hour, and the best stickers in the hall.",
-                "cta": "FIND BOOTH",
-                "url": "https://london.droidcon.com/partners"
-            },
-            "priority": 10,
-            "conditions": {
-                "segments": [
-                    "conference:droidconlondon2026"
-                ]
-            },
-            "rollout": {
-                "experiment": "droidcon-sponsor-2026",
-                "arm": "speaker-footer",
-                "toBasisPoints": 5000
-            },
-            "frequency": {
-                "maxImpressions": 5,
-                "perSeconds": 86400
             }
         }
     ],
